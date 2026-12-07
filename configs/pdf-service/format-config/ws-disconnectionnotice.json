@@ -97,8 +97,18 @@
       },
       {
         "ol": [
-          "Photograph Before Disconnection:\nPlease ensure that a clear photograph of the meter and its existing condition is taken before the meter is disconnected.",
-          "Photograph After Disconnection:\nPlease ensure that a clear photograph of the meter and the disconnected connection is taken after the meter has been disconnected.",
+          {
+            "text": [
+              { "text": "Photograph Before Disconnection: ", "bold": true },
+              "Please ensure that a clear photograph of the meter and its existing condition is taken before the meter is disconnected."
+            ]
+          },
+          {
+            "text": [
+              { "text": "Photograph After Disconnection: ", "bold": true },
+              "Please ensure that a clear photograph of the meter and the disconnected connection is taken after the meter has been disconnected."
+            ]
+          },
           "The photographs should clearly capture the meter, meter reading, meter number and surrounding connection/installation, wherever applicable.",
           "The consumer is advised to keep the photographs for their records as proof of the condition of the meter before and after disconnection.",
           "The consumer should verify the identity of the licensed plumber before allowing the disconnection activity to be carried out."
@@ -110,8 +120,10 @@
         "margin": [0, 0, 0, 15]
       },
       {
-        "text": "Regards,\nDelhi Jal Board",
-        "bold": true,
+        "stack": [
+          { "text": "Regards," },
+          { "text": "Delhi Jal Board", "bold": true }
+        ],
         "margin": [0, 10, 0, 0]
       }
     ],
@@ -142,4 +154,3 @@
     }
   }
 }
-
