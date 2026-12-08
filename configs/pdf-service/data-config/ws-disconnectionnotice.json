@@ -8,60 +8,85 @@
     "entityIdPath": "$.applicationNo",
     "mappings": [
       {
-        "mappings": {
-          "direct": [
-            {
-              "variable": "kno",
-              "value": "$.kno"
-            },
-            {
-              "variable": "applicationNo",
-              "value": "$.applicationNo"
-            },
-            {
-              "variable": "consumerName",
-              "value": "$.consumerName"
-            },
-            {
-              "variable": "consumerAddress",
-              "value": "$.consumerAddress"
-            },
-            {
-              "variable": "zone",
-              "value": "$.zone"
-            },
-            {
-              "variable": "zro",
-              "value": "$.zro"
-            },
-            {
-              "variable": "disconnectionDate",
-              "value": "$.disconnectionDate"
-            },
-            {
-              "variable": "disconnectionReason",
-              "value": "$.disconnectionReason"
-            },
-            {
-              "variable": "plumberName",
-              "value": "$.plumberName"
-            },
-            {
-              "variable": "plumberCompany",
-              "value": "$.plumberCompany"
-            },
-            {
-              "variable": "plumberMobile",
-              "value": "$.plumberMobile"
-            },
-            {
-              "variable": "plumberLicense",
-              "value": "$.plumberLicense"
-            }
-          ]
-        }
+        "mappings": [
+          {
+            "direct": [
+              {
+                "variable": "kno",
+                "value": {
+                  "path": "$.kno"
+                }
+              },
+              {
+                "variable": "applicationNo",
+                "value": {
+                  "path": "$.applicationNo"
+                }
+              },
+              {
+                "variable": "consumerName",
+                "value": {
+                  "path": "$.consumerName"
+                }
+              },
+              {
+                "variable": "consumerAddress",
+                "value": {
+                  "path": "$.consumerAddress"
+                }
+              },
+              {
+                "variable": "zone",
+                "value": {
+                  "path": "$.zone"
+                }
+              },
+              {
+                "variable": "zro",
+                "value": {
+                  "path": "$.zro"
+                }
+              },
+              {
+                "variable": "disconnectionDate",
+                "value": {
+                  "path": "$.disconnectionDate"
+                }
+              },
+              {
+                "variable": "disconnectionReason",
+                "value": {
+                  "path": "$.disconnectionReason"
+                }
+              },
+              {
+                "variable": "plumberName",
+                "value": {
+                  "path": "$.plumberName"
+                }
+              },
+              {
+                "variable": "plumberCompany",
+                "value": {
+                  "path": "$.plumberCompany"
+                }
+              },
+              {
+                "variable": "plumberMobile",
+                "value": {
+                  "path": "$.plumberMobile"
+                }
+              },
+              {
+                "variable": "plumberLicense",
+                "value": {
+                  "path": "$.plumberLicense"
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   }
 }
-
