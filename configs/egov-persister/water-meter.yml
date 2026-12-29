@@ -7,7 +7,7 @@ serviceMaps:
    fromTopic: save-ws-meter
    isTransaction: true
    queryMaps:
-    - query: INSERT INTO eg_ws_meterreading (id,tenantid,connectionNo,billingPeriod, meterStatus, lastReading, lastReadingDate, currentReading, currentReadingDate, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?,?,?,?,?,?,?);
+    - query: INSERT INTO eg_ws_meterreading (id,tenantid,connectionNo,billingPeriod, meterStatus, lastReading, lastReadingDate, currentReading, currentReadingDate, createdby, lastmodifiedby, createdtime, lastmodifiedtime, consumerStatus, lat, lon, reqNo, editReason, fileDetails) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
       basePath: $.meterReadings
       jsonMaps:
        - jsonPath: $.meterReadings.id
@@ -35,6 +35,20 @@ serviceMaps:
        - jsonPath: $.meterReadings.auditDetails.createdTime
 
        - jsonPath: $.meterReadings.auditDetails.lastModifiedTime
+
+       - jsonPath: $.meterReadings.consumerStatus
+
+       - jsonPath: $.meterReadings.lat
+
+       - jsonPath: $.meterReadings.lon
+
+       - jsonPath: $.meterReadings.reqNo
+
+       - jsonPath: $.meterReadings.editReason
+
+       - jsonPath: $.meterReadings.fileDetails
+         type: JSON
+         dbType: JSONB
 
       
  
