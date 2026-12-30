@@ -229,9 +229,23 @@ serviceMaps:
               jsonPath: $.fsm.possibleServiceDate
             - 
               jsonPath: $.fsm.dsoId
-            - 
+            -
+              jsonPath: $.fsm.deliveryDate
+            -
+              jsonPath: $.fsm.slot
+            -
+              jsonPath: $.fsm.driverId
+            -
+              jsonPath: $.fsm.plantId
+            -
+              jsonPath: $.fsm.reschedule
+            -
+              jsonPath: $.fsm.approvedByCitizen
+            -
+              jsonPath: $.fsm.approvedByVendor
+            -
               jsonPath: $.fsm.id
-          query: "UPDATE  eg_fsm_application SET additionaldetails=?, description=?, applicationstatus=?, source=?, sanitationtype=?, propertyusage=?, nooftrips=?, status=?, vehicle_id=?, vehicletype=?,vehicleCapacity=?, paymentPreference=?,advanceAmount=?, createdby=?, lastmodifiedby=?, createdtime=?, lastmodifiedtime=?, possible_srv_date=?, dso_id=? where id=?"
+          query: "UPDATE  eg_fsm_application SET additionaldetails=?, description=?, applicationstatus=?, source=?, sanitationtype=?, propertyusage=?, nooftrips=?, status=?, vehicle_id=?, vehicletype=?,vehicleCapacity=?, paymentPreference=?,advanceAmount=?, createdby=?, lastmodifiedby=?, createdtime=?, lastmodifiedtime=?, possible_srv_date=?, dso_id=?, delivery_date=?, slot=?, driver_id=?, plant_id=?, reschedule=?, approved_by_citizen=?, approved_by_vendor=? where id=?"
         - 
           basePath: fsm.address
           jsonMaps: 
@@ -373,9 +387,23 @@ serviceMaps:
               jsonPath: $.fsm.possibleServiceDate
             - 
               jsonPath: $.fsm.dsoId
-            -  
+            -
+              jsonPath: $.fsm.deliveryDate
+            -
+              jsonPath: $.fsm.slot
+            -
+              jsonPath: $.fsm.driverId
+            -
+              jsonPath: $.fsm.plantId
+            -
+              jsonPath: $.fsm.reschedule
+            -
+              jsonPath: $.fsm.approvedByCitizen
+            -
+              jsonPath: $.fsm.approvedByVendor
+            -
               jsonPath: $.fsm.id
-          query: "UPDATE eg_fsm_application SET additionaldetails=?, applicationstatus=?, vehicle_id =?, vehicletype=?, lastmodifiedby=?,  lastmodifiedtime=?, possible_srv_date=?, dso_id=? where id=?"
+          query: "UPDATE eg_fsm_application SET additionaldetails=?, applicationstatus=?, vehicle_id =?, vehicletype=?, lastmodifiedby=?,  lastmodifiedtime=?, possible_srv_date=?, dso_id=?, delivery_date=?, slot=?, driver_id=?, plant_id=?, reschedule=?, approved_by_citizen=?, approved_by_vendor=? where id=?"
         - 
           basePath: fsm.pitDetail
           jsonMaps: 
