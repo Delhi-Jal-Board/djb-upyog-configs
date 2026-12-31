@@ -96,7 +96,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: tenant
             masterName: tenants
-            tenantId: pg
+            tenantId: dl
             filter: "[?(@.code == $tenant)]"
             filterMapping:
             - variable: $tenant
@@ -199,7 +199,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: tenant
             masterName: tenants
-            tenantId: pg
+            tenantId: dl
             filter: "[?(@.code == $tenant)]"
             filterMapping:
             - variable: $tenant
@@ -301,7 +301,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: tenant
             masterName: tenants
-            tenantId: pg
+            tenantId: dl
             filter: "[?(@.code == $tenant)]"
             filterMapping:
             - variable: $tenant
@@ -405,7 +405,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: tenant
             masterName: tenants
-            tenantId: pg
+            tenantId: dl
             filter: "[?(@.code == $tenant)]"
             filterMapping:
             - variable: $tenant
@@ -508,7 +508,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: tenant
             masterName: tenants
-            tenantId: pg
+            tenantId: dl
             filter: "[?(@.code == $tenant)]"
             filterMapping:
             - variable: $tenant
