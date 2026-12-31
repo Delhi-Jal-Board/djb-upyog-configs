@@ -91,7 +91,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: PropertyTax
             masterName: UsageCategory
-            tenantId: dl
+            tenantId: pg
             filter: "[?(@.code == $usageCategory)]"
             filterMapping:
             - variable: $usageCategory
@@ -189,7 +189,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: PropertyTax
             masterName: UsageCategory
-            tenantId: dl
+            tenantId: pg
             filter: "[?(@.code == $usageCategory)]"
             filterMapping:
             - variable: $usageCategory
@@ -343,7 +343,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: PropertyTax
             masterName: UsageCategory
-            tenantId: dl
+            tenantId: pg
             filter: "[?(@.code == $usageCategory)]"
             filterMapping:
             - variable: $usageCategory
@@ -491,7 +491,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: PropertyTax
             masterName: UsageCategory
-            tenantId: dl
+            tenantId: pg
             filter: "[?(@.code == $usageCategory)]"
             filterMapping:
             - variable: $usageCategory
@@ -646,7 +646,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: PropertyTax
             masterName: UsageCategory
-            tenantId: dl
+            tenantId: pg
             filter: "[?(@.code == $usageCategory)]"
             filterMapping:
             - variable: $usageCategory
@@ -1032,7 +1032,7 @@ ServiceMaps:
           - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
             moduleName: PropertyTax
             masterName: UsageCategory
-            tenantId: dl
+            tenantId: pg
             filter: "[?(@.code == $usageCategory)]"
             filterMapping:
             - variable: $usageCategory

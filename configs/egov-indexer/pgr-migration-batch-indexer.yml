@@ -33,7 +33,7 @@ ServiceMaps:
               - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
                 moduleName: common-masters
                 masterName: Department
-                tenantId: dl
+                tenantId: pg
                 filter: "[?(@.code == $department)]"
                 filterMapping:
                   - variable: $department
