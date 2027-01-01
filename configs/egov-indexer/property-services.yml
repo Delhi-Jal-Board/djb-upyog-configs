@@ -88,17 +88,6 @@ ServiceMaps:
             uriResponseMapping:
             - inJsonPath: $.MdmsRes.tenant.tenants
               outJsonPath: $.Data.tenantData
-          - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-            moduleName: PropertyTax
-            masterName: UsageCategory
-            tenantId: pg
-            filter: "[?(@.code == $usageCategory)]"
-            filterMapping:
-            - variable: $usageCategory
-              valueJsonpath: $.usageCategory
-            uriResponseMapping:
-            - inJsonPath: $.MdmsRes.PropertyTax.UsageCategory[0].name
-              outJsonPath: $.Data.usageCategory
 
   - topic: save-property-registry
     configKey: INDEX
@@ -186,17 +175,6 @@ ServiceMaps:
             uriResponseMapping:
             - inJsonPath: $.MdmsRes.tenant.tenants
               outJsonPath: $.Data.tenantData
-          - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-            moduleName: PropertyTax
-            masterName: UsageCategory
-            tenantId: pg
-            filter: "[?(@.code == $usageCategory)]"
-            filterMapping:
-            - variable: $usageCategory
-              valueJsonpath: $.usageCategory
-            uriResponseMapping:
-            - inJsonPath: $.MdmsRes.PropertyTax.UsageCategory[0].name
-              outJsonPath: $.Data.usageCategory  
               
       - name: property-application
         type: general
@@ -340,17 +318,6 @@ ServiceMaps:
             uriResponseMapping:
             - inJsonPath: $.MdmsRes.tenant.tenants
               outJsonPath: $.Data.tenantData
-          - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-            moduleName: PropertyTax
-            masterName: UsageCategory
-            tenantId: pg
-            filter: "[?(@.code == $usageCategory)]"
-            filterMapping:
-            - variable: $usageCategory
-              valueJsonpath: $.usageCategory
-            uriResponseMapping:
-            - inJsonPath: $.MdmsRes.PropertyTax.UsageCategory[0].name
-              outJsonPath: $.Data.usageCategory  
         
       - name: property-application
         type: general
@@ -488,17 +455,6 @@ ServiceMaps:
             uriResponseMapping:
             - inJsonPath: $.MdmsRes.tenant.tenants
               outJsonPath: $.Data.tenantData  
-          - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-            moduleName: PropertyTax
-            masterName: UsageCategory
-            tenantId: pg
-            filter: "[?(@.code == $usageCategory)]"
-            filterMapping:
-            - variable: $usageCategory
-              valueJsonpath: $.usageCategory
-            uriResponseMapping:
-            - inJsonPath: $.MdmsRes.PropertyTax.UsageCategory[0].name
-              outJsonPath: $.Data.usageCategory
               
       - name: property-application
         type: general
@@ -643,17 +599,6 @@ ServiceMaps:
             uriResponseMapping:
             - inJsonPath: $.MdmsRes.tenant.tenants
               outJsonPath: $.Data.tenantData  
-          - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-            moduleName: PropertyTax
-            masterName: UsageCategory
-            tenantId: pg
-            filter: "[?(@.code == $usageCategory)]"
-            filterMapping:
-            - variable: $usageCategory
-              valueJsonpath: $.usageCategory
-            uriResponseMapping:
-            - inJsonPath: $.MdmsRes.PropertyTax.UsageCategory[0].name
-              outJsonPath: $.Data.usageCategory    
            
   - topic: property-application-legacyIndex
     configKey: LEGACYINDEX
@@ -1029,15 +974,4 @@ ServiceMaps:
             uriResponseMapping:
             - inJsonPath: $.MdmsRes.tenant.tenants
               outJsonPath: $.Data.tenantData
-          - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-            moduleName: PropertyTax
-            masterName: UsageCategory
-            tenantId: pg
-            filter: "[?(@.code == $usageCategory)]"
-            filterMapping:
-            - variable: $usageCategory
-              valueJsonpath: $.usageCategory
-            uriResponseMapping:
-            - inJsonPath: $.MdmsRes.PropertyTax.UsageCategory[0].name
-              outJsonPath: $.Data.usageCategory  
     

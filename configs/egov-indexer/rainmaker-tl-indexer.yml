@@ -41,17 +41,6 @@ ServiceMaps:
           uriResponseMapping:
           - inJsonPath: $.MdmsRes.tenant.tenants
             outJsonPath: $.Data.tenantData
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: TradeLicense
-          masterName: TradeType
-          tenantId: pg
-          filter: "[?(@.code == $TradeLicense)]"
-          filterMapping:
-          - variable: $TradeLicense
-            valueJsonpath: $.tradeLicenseDetail.tradeUnits[0].tradeType
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.TradeLicense.TradeType[0].name
-            outJsonPath: $.Data.tradeType
 
 
   - topic: update-tl-tradelicense
@@ -93,17 +82,6 @@ ServiceMaps:
           uriResponseMapping:
           - inJsonPath: $.MdmsRes.tenant.tenants
             outJsonPath: $.Data.tenantData
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: TradeLicense
-          masterName: TradeType
-          tenantId: pg
-          filter: "[?(@.code == $TradeLicense)]"
-          filterMapping:
-          - variable: $TradeLicense
-            valueJsonpath: $.tradeLicenseDetail.tradeUnits[0].tradeType
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.TradeLicense.TradeType[0].name
-            outJsonPath: $.Data.tradeType
 
 
 
@@ -146,17 +124,6 @@ ServiceMaps:
           uriResponseMapping:
           - inJsonPath: $.MdmsRes.tenant.tenants
             outJsonPath: $.Data.tenantData
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: TradeLicense
-          masterName: TradeType
-          tenantId: pg
-          filter: "[?(@.code == $TradeLicense)]"
-          filterMapping:
-          - variable: $TradeLicense
-            valueJsonpath: $.tradeLicenseDetail.tradeUnits[0].tradeType
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.TradeLicense.TradeType[0].name
-            outJsonPath: $.Data.tradeType
 
   - topic: update-tl-workflow
     configKey: INDEX
@@ -197,14 +164,3 @@ ServiceMaps:
           uriResponseMapping:
           - inJsonPath: $.MdmsRes.tenant.tenants
             outJsonPath: $.Data.tenantData
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: TradeLicense
-          masterName: TradeType
-          tenantId: pg
-          filter: "[?(@.code == $TradeLicense)]"
-          filterMapping:
-          - variable: $TradeLicense
-            valueJsonpath: $.tradeLicenseDetail.tradeUnits[0].tradeType
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.TradeLicense.TradeType[0].name
-            outJsonPath: $.Data.tradeType
