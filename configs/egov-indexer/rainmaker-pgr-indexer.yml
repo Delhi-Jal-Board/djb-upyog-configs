@@ -14,7 +14,7 @@ ServiceMaps:
       timeStampField: $.auditDetails.createdTime
       fieldsToBeMasked: ["$.phone", "$.citizen.mobileNumber", "$.citizen.address", "$.citizen.aadhaarNumber", "$.citizen.pan", "$.citizen.emailId", "$.citizen.password"]
       customJsonMapping:
-        indexMapping: {"Data":{"serviceRequestId":"serviceRequestId","tenantId":"tenantId","complainCategory":"complainCategory","citizen":{},"phone":"phone","dateOfComplaint":null,"address":"","addressDetail":{},"status":"status","assignee":"assignee","gro":"gro","department":"department","complaintWard":{},"source":"","description":"","slaHours":"slaHours","tenantData":{},"actionHistory":{},"auditDetails":{},"@timestamp":"timestamp"}}
+        indexMapping: {"Data":{"serviceRequestId":"serviceRequestId","tenantId":"tenantId","complainCategory":"complainCategory","citizen":{},"phone":"phone","dateOfComplaint":null,"address":"","addressDetail":{},"status":"status","assignee":"assignee","gro":"gro","department":null,"complaintWard":{},"source":"","description":"","slaHours":"slaHours","tenantData":{},"actionHistory":{},"auditDetails":{},"@timestamp":"timestamp"}}
         fieldMapping:
         - inJsonPath: $.serviceRequestId
           outJsonPath: $.Data.serviceRequestId
@@ -61,17 +61,6 @@ ServiceMaps:
             outJsonPath: $.Data.complaintWard
         mdmsMapping:
         - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: common-masters
-          masterName: Department
-          tenantId: pg
-          filter: "[?(@.code == $department)]"
-          filterMapping:
-          - variable: $department
-            valueJsonpath: $.department
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.common-masters.Department.*.name
-            outJsonPath: $.Data.department
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
           moduleName: RAINMAKER-PGR
           masterName: ServiceDefs
           tenantId: dl
@@ -106,7 +95,7 @@ ServiceMaps:
       timeStampField: $.auditDetails.createdTime
       fieldsToBeMasked: ["$.phone", "$.citizen.mobileNumber", "$.citizen.address", "$.citizen.aadhaarNumber", "$.citizen.pan", "$.citizen.emailId", "$.citizen.password"]
       customJsonMapping:
-        indexMapping: {"Data":{"serviceRequestId":"serviceRequestId","tenantId":"tenantId","complainCategory":"complainCategory","citizen":{},"phone":"phone","dateOfComplaint":null,"address":"","addressDetail":{},"status":"status","assignee":"assignee","gro":"gro","department":"department","complaintWard":{},"source":"source","description":"","slaHours":"slaHours","tenantData":{},"actionHistory":{},"auditDetails":{},"@timestamp":"timestamp"}}
+        indexMapping: {"Data":{"serviceRequestId":"serviceRequestId","tenantId":"tenantId","complainCategory":"complainCategory","citizen":{},"phone":"phone","dateOfComplaint":null,"address":"","addressDetail":{},"status":"status","assignee":"assignee","gro":"gro","department":null,"complaintWard":{},"source":"source","description":"","slaHours":"slaHours","tenantData":{},"actionHistory":{},"auditDetails":{},"@timestamp":"timestamp"}}
         fieldMapping:
         - inJsonPath: $.serviceRequestId
           outJsonPath: $.Data.serviceRequestId
@@ -167,17 +156,6 @@ ServiceMaps:
             outJsonPath: $.Data.complaintWard
         mdmsMapping:
         - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: common-masters
-          masterName: Department
-          tenantId: pg
-          filter: "[?(@.code == $department)]"
-          filterMapping:
-          - variable: $department
-            valueJsonpath: $.department
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.common-masters.Department.*.name
-            outJsonPath: $.Data.department
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
           moduleName: RAINMAKER-PGR
           masterName: ServiceDefs
           tenantId: dl
@@ -221,7 +199,7 @@ ServiceMaps:
       fieldsToBeMasked: ["$.phone", "$.citizen.mobileNumber", "$.citizen.address", "$.citizen.aadhaarNumber", "$.citizen.pan", "$.citizen.emailId", "$.citizen.password"]
       timeStampField: $.auditDetails.createdTime
       customJsonMapping:
-        indexMapping: {"Data":{"serviceRequestId":"serviceRequestId","tenantId":"tenantId","complainCategory":"complainCategory","citizen":{},"phone":"phone","dateOfComplaint":null,"address":"","addressDetail":{},"status":"status","assignee":"assignee","gro":"gro","department":"department","complaintWard":{},"source":"source","description":"","slaHours":"slaHours","tenantData":{},"actionHistory":{},"auditDetails":{},"@timestamp":"timestamp"}}
+        indexMapping: {"Data":{"serviceRequestId":"serviceRequestId","tenantId":"tenantId","complainCategory":"complainCategory","citizen":{},"phone":"phone","dateOfComplaint":null,"address":"","addressDetail":{},"status":"status","assignee":"assignee","gro":"gro","department":null,"complaintWard":{},"source":"source","description":"","slaHours":"slaHours","tenantData":{},"actionHistory":{},"auditDetails":{},"@timestamp":"timestamp"}}
         fieldMapping:
         - inJsonPath: $.serviceRequestId
           outJsonPath: $.Data.serviceRequestId
@@ -281,17 +259,6 @@ ServiceMaps:
           - inJsonPath: $.TenantBoundary[0].boundary[0]
             outJsonPath: $.Data.complaintWard
         mdmsMapping:
-        - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
-          moduleName: common-masters
-          masterName: Department
-          tenantId: pg
-          filter: "[?(@.code == $department)]"
-          filterMapping:
-          - variable: $department
-            valueJsonpath: $.department
-          uriResponseMapping:
-          - inJsonPath: $.MdmsRes.common-masters.Department.*.name
-            outJsonPath: $.Data.department
         - path: http://egov-mdms-service.egov:8080/egov-mdms-service/v1/_search
           moduleName: RAINMAKER-PGR
           masterName: ServiceDefs
