@@ -181,6 +181,7 @@ ReportDefinitions:
     isMandatory: false
     searchClause: AND paymentmode = $paymentInstrument
   # A connection has one row for each application, so only the latest one is read; otherwise a payment is counted more than once
+  # The bill is due again after a cancelled payment or a dishonoured cheque, so these are not counted
   query: |
     select locality, eg_user.uuid, CASE WHEN egcl_bill.businessservice='WS' THEN 'Water' WHEN egcl_bill.businessservice='WS.ONE_TIME_FEE' THEN 'Water Application Fee' WHEN egcl_bill.businessservice='WSReconnection' THEN 'Water Reconnection Fee' ELSE NULL END as service, eg_user.name, paymentmode, count(receiptnumber) as totaltransactions, sum(egcl_paymentdetail.amountpaid) as totalamountpaid
     from egcl_payment
@@ -188,7 +189,7 @@ ReportDefinitions:
     inner join egcl_bill on egcl_paymentdetail.billid=egcl_bill.id
     inner join lateral ( select conn.locality from eg_ws_connection conn where conn.tenantid=egcl_bill.tenantid and (conn.connectionno=egcl_bill.consumercode or conn.applicationno=egcl_bill.consumercode) order by conn.createdtime desc limit 1 ) as connection on true
     inner join eg_user on CAST(egcl_payment.createdby AS INT) = eg_user.id
-    where egcl_bill.businessservice in('WS','WS.ONE_TIME_FEE','WSReconnection') and egcl_bill.tenantid=$tenantid and egcl_payment.paymentstatus != 'CANCELLED'
+    where egcl_bill.businessservice in('WS','WS.ONE_TIME_FEE','WSReconnection') and egcl_bill.tenantid=$tenantid and egcl_payment.paymentstatus not in('CANCELLED','DISHONOURED')
     UNION ALL
     select locality, eg_user.uuid, CASE WHEN egcl_bill.businessservice='SW' THEN 'Sewerage' WHEN egcl_bill.businessservice='SW.ONE_TIME_FEE' THEN 'Sewerage Application Fee' WHEN egcl_bill.businessservice='SWReconnection' THEN 'Sewerage Reconnection Fee' ELSE NULL END as service, eg_user.name, paymentmode, count(receiptnumber) as totaltransactions, sum(egcl_paymentdetail.amountpaid) as totalamountpaid
     from egcl_payment
@@ -196,7 +197,7 @@ ReportDefinitions:
     inner join egcl_bill on egcl_paymentdetail.billid=egcl_bill.id
     inner join lateral ( select conn.locality from eg_sw_connection conn where conn.tenantid=egcl_bill.tenantid and (conn.connectionno=egcl_bill.consumercode or conn.applicationno=egcl_bill.consumercode) order by conn.createdtime desc limit 1 ) as connection on true
     inner join eg_user on CAST(egcl_payment.createdby AS INT) = eg_user.id
-    where egcl_bill.businessservice in('SW','SW.ONE_TIME_FEE','SWReconnection') and egcl_bill.tenantid=$tenantid and egcl_payment.paymentstatus != 'CANCELLED'
+    where egcl_bill.businessservice in('SW','SW.ONE_TIME_FEE','SWReconnection') and egcl_bill.tenantid=$tenantid and egcl_payment.paymentstatus not in('CANCELLED','DISHONOURED')
   groupby: GROUP BY locality, service, name,paymentmode, eg_user.uuid
 
 - reportName: WnsDefaulterReport
